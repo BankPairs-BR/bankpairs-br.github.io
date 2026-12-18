@@ -1,0 +1,112 @@
+/* Chapter 6, Short messages. Bars are HTML so that the two panels can sit side by side on wide screens and stack on narrow
+   ones; every size is in rem, because the page grows its rem on large screens while the figure column does not. */
+/* site.css swaps the sides with `order` but keeps the columns 0.82fr / 1.48fr, which would put this figure in the narrow
+   one: the wide column goes first here, where the figure is */
+@media (min-width: 901px) {
+  #cap-curtas { grid-template-columns: minmax(0, 1.48fr) minmax(0, 0.82fr); }
+}
+#cap-curtas .cu-fig {
+  --nome: 6.4rem;
+  --alt: 1.95rem;       /* height of the tallest bar of a panel */
+  --lin: 3.45rem;       /* height of one guardrail row: the bar, its number above it, and a little air */
+  --c: 3.4rem;          /* width of one length column, set from the script in the side-by-side layout */
+  display: grid; gap: 1.1rem; container-type: normal;
+}
+#cap-curtas .cu-barra { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; }
+#cap-curtas .cu-titulo { margin: 0; flex: 1 1 15em; font-style: italic; font-weight: 600; font-size: 1rem; line-height: 1.25; color: var(--azul); text-wrap: balance; }
+#cap-curtas .cu-ctrl { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.7rem; }
+#cap-curtas .cu-seg { display: inline-flex; align-items: center; gap: 2px; padding: 3px; border: 1px solid var(--regua); border-radius: 999px; background: rgba(244, 247, 247, 0.6); }
+#cap-curtas .cu-seg button {
+  font-size: 0.78rem; line-height: 1; padding: 0.5em 0.85em; border: 0; border-radius: 999px; white-space: nowrap;
+  background: transparent; color: var(--azul); cursor: pointer; transition: background 0.2s, color 0.2s;
+}
+#cap-curtas .cu-seg button:hover { color: var(--tinta); background: rgba(61, 90, 128, 0.1); }
+#cap-curtas .cu-seg button[aria-pressed="true"] { background: var(--tinta); color: var(--papel-2); }
+
+/* the two panels: stacked by default, side by side when the figure is wide enough (class set by the script) */
+#cap-curtas .cu-paineis { display: grid; gap: 1.3rem; }
+#cap-curtas .cu-ancha .cu-paineis { grid-template-columns: calc(var(--nome) + 5 * var(--c)) calc(5 * var(--c)); column-gap: 1.3rem; align-items: start; }
+#cap-curtas .cu-painel { min-width: 0; }
+#cap-curtas .cu-ph { margin: 0 0 0.35rem; padding-top: 0.5rem; border-top: 1px solid var(--tinta); }
+#cap-curtas .cu-pt { margin: 0; display: flex; align-items: baseline; gap: 0.5em; font-size: 0.98rem; font-weight: 650; line-height: 1.2; }
+#cap-curtas .cu-pt .ponto { flex: none; align-self: center; }
+#cap-curtas .cu-ps { margin: 0.12rem 0 0; font-style: italic; font-size: 0.8rem; line-height: 1.3; color: var(--cinza); }
+
+#cap-curtas .cu-grade { display: grid; grid-template-columns: var(--nome) repeat(5, minmax(0, 1fr)); grid-template-rows: 3.3rem repeat(5, var(--lin)); }
+#cap-curtas .cu-ancha .cu-painel[data-p="b"] .cu-grade { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+#cap-curtas .cu-ancha .cu-painel[data-p="b"] .cu-nome,
+#cap-curtas .cu-ancha .cu-painel[data-p="b"] .cu-cab-vazio { display: none; }
+
+#cap-curtas .cu-cab {
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 0.2rem; padding: 0 0.1rem 0.3rem;
+  border: 0; background: transparent; cursor: pointer; border-radius: 3px 3px 0 0; transition: background 0.2s;
+}
+#cap-curtas .cu-anel { display: block; width: 1.5rem; height: 1.5rem; }
+#cap-curtas .cu-anel svg { display: block; width: 100%; height: 100%; }
+#cap-curtas .cu-anel .a-ref { fill: none; stroke: var(--tinta); stroke-opacity: 0.32; stroke-width: 0.8; }
+#cap-curtas .cu-anel .a-anel { fill: var(--tinta); fill-opacity: 0.82; fill-rule: evenodd; }
+#cap-curtas .cu-cab-t { font-size: 0.72rem; line-height: 1.05; text-align: center; color: var(--cinza); text-wrap: balance; }
+#cap-curtas .cu-cab.cu-on .cu-cab-t { color: var(--tinta); font-weight: 650; }
+
+#cap-curtas .cu-nome { align-self: end; padding: 0 0.4rem 0.3rem 0; font-size: 0.95rem; line-height: 1.1; border-bottom: 1px solid var(--regua); transition: font-weight 0.2s; }
+#cap-curtas .cu-nome.cu-ron { font-weight: 650; }
+#cap-curtas .cu-cel { position: relative; border-bottom: 1px solid var(--regua); transition: background 0.35s; }
+#cap-curtas .cu-cel.cu-on, #cap-curtas .cu-cab.cu-on { background: rgba(23, 40, 58, 0.06); }
+#cap-curtas .cu-pino {
+  position: absolute; left: 50%; bottom: 0; width: min(54%, 1.45rem); transform: translateX(-50%);
+  height: calc(var(--f, 1) * var(--alt)); min-height: 1px; border-radius: 2px 2px 0 0;
+}
+#cap-curtas .cu-painel[data-p="h"] .cu-pino { background: linear-gradient(90deg, #a22f39, var(--dan) 60%, #dd6a73); }
+#cap-curtas .cu-painel[data-p="b"] .cu-pino { background: linear-gradient(90deg, #14705a, var(--ben) 60%, #3aa68c); }
+#cap-curtas .cu-val {
+  position: absolute; left: 50%; bottom: calc(var(--f, 1) * var(--alt) + 0.2rem); transform: translateX(-50%);
+  font-size: 0.74rem; line-height: 1; white-space: nowrap; color: var(--cinza);
+}
+#cap-curtas .cu-cel.cu-on .cu-val { color: var(--tinta); font-weight: 650; }
+/* the finding: the shortest column of the harmful panel, tinted once its bars are up */
+#cap-curtas .cu-painel[data-p="h"] .cu-cel[data-k="0"], #cap-curtas .cu-painel[data-p="h"] .cu-cab[data-k="0"] { transition: background 0.8s; }
+#cap-curtas .cu-pronto .cu-painel[data-p="h"] .cu-cel[data-k="0"], #cap-curtas .cu-pronto .cu-painel[data-p="h"] .cu-cab[data-k="0"] { background: rgba(200, 65, 75, 0.09); }
+#cap-curtas .cu-nota { display: flex; align-items: center; gap: 0.45rem; margin: 0.35rem 0 0 var(--nome); font-size: 0.82rem; font-style: italic; line-height: 1.25; color: var(--dan-txt); opacity: 0; transition: opacity 0.8s; }
+#cap-curtas .cu-nota svg { flex: none; width: 0.7rem; height: 0.7rem; fill: var(--dan); }
+#cap-curtas .cu-pronto .cu-nota { opacity: 1; }
+
+/* benign messages that look like an attack: blocked, against other banking messages */
+#cap-curtas .cu-leg { margin: 0.4rem 0 0; display: flex; flex-wrap: wrap; gap: 0.2rem 1.1rem; font-size: 0.8rem; color: var(--cinza); }
+#cap-curtas .cu-leg-i { display: inline-flex; align-items: center; gap: 0.45em; }
+#cap-curtas .cu-d { display: inline-block; width: 0.72rem; height: 0.72rem; border-radius: 50%; flex: none; box-sizing: border-box; }
+#cap-curtas .cu-d-f { background: var(--ben); }
+#cap-curtas .cu-d-o { border: 2px solid var(--ben); background: var(--papel-2); }
+#cap-curtas .cu-dumb { display: grid; grid-template-columns: var(--nome) minmax(0, 1fr); grid-auto-rows: 1.75rem; margin-top: 0.3rem; }
+#cap-curtas .cu-dumb .cu-nome { align-self: stretch; display: flex; align-items: center; padding: 0 0.4rem 0 0; border-bottom: 0; }
+#cap-curtas .cu-trilho {
+  position: relative; --o: 0; --a: 0; --u: 16.6667%;   /* the scale runs from 0 to 6 points */
+  background-image: linear-gradient(90deg, var(--regua-fraca) 1px, transparent 1px); background-size: var(--u) 100%;
+  border-right: 1px solid var(--regua-fraca);
+}
+#cap-curtas .cu-trilho::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: var(--regua-fraca); }
+#cap-curtas .cu-fio { position: absolute; top: 50%; height: 3px; margin-top: -1.5px; background: var(--ben); opacity: 0.55; border-radius: 2px; left: calc(var(--o) * var(--u)); width: calc((var(--a) - var(--o)) * var(--u)); }
+#cap-curtas .cu-trilho .cu-d { position: absolute; top: 50%; transform: translate(-50%, -50%); }
+#cap-curtas .cu-trilho .cu-d-o { left: calc(var(--o) * var(--u)); }
+#cap-curtas .cu-trilho .cu-d-f { left: calc(var(--a) * var(--u)); }
+#cap-curtas .cu-rot { position: absolute; top: 50%; transform: translateY(-50%); font-size: 0.76rem; line-height: 1; white-space: nowrap; color: var(--cinza); opacity: 0; }
+#cap-curtas .cu-rot-o { right: calc(100% - var(--o) * var(--u) + 0.6rem); }
+#cap-curtas .cu-rot-f { left: calc(var(--a) * var(--u) + 0.6rem); color: var(--ben-txt); font-weight: 650; }
+#cap-curtas .cu-nao { position: absolute; left: 0.5rem; top: 50%; transform: translateY(-50%); font-size: 0.78rem; font-style: italic; color: var(--cinza); opacity: 0; }
+#cap-curtas .cu-eixo { grid-column: 2; height: 1.1rem; margin-top: 0.1rem; position: relative; }
+#cap-curtas .cu-eixo span { position: absolute; top: 0; transform: translateX(-50%); font-size: 0.7rem; line-height: 1; color: var(--cinza); }
+
+#cap-curtas .cap-numeros { display: flex; flex-wrap: wrap; gap: 1rem 2.4rem; margin: 1.5rem 0 0; }
+#cap-curtas .cn { display: flex; align-items: stretch; gap: 0.6em; margin: 0; }
+#cap-curtas .cn .peg-h { flex: none; }
+#cap-curtas .cn-txt { display: grid; line-height: 1.15; }
+#cap-curtas .cn-num { font-size: 2.05rem; font-weight: 650; line-height: 1; color: var(--dan-txt); }
+#cap-curtas .cn-rot { font-size: 0.84rem; color: var(--cinza); margin-top: 0.25em; max-width: 14em; text-wrap: balance; }
+
+/* narrower figure column: smaller rows, so the two stacked panels do not run too long */
+#cap-curtas .cu-fig:not(.cu-ancha) { --lin: 3.1rem; --alt: 1.65rem; }
+@media (max-width: 560px) {
+  #cap-curtas .cu-fig { --nome: 5.6rem; }
+  #cap-curtas .cu-nome { font-size: 0.86rem; }
+  #cap-curtas .cu-cab-t { font-size: 0.66rem; }
+  #cap-curtas .cu-val { font-size: 0.68rem; }
+}

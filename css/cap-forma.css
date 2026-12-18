@@ -1,0 +1,90 @@
+/* Chapter 3 · Form alone: the mirror chart of fifty real pairs and the three ways of looking at them. */
+.fm-fig { --k: 2.8px; --gut: 34px; container-type: inline-size; display: flex; flex-direction: column; gap: 0.95rem; }
+
+.fm-topo { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; }
+.fm-legenda { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.25rem 1.05rem; font-size: 0.82rem; color: var(--cinza); }
+.fm-legenda li { display: inline-flex; align-items: center; gap: 0.45em; }
+.fm-amostra { display: inline-block; flex: none; }
+.fm-amostra-como { width: 0.72em; height: 0.72em; background: var(--tinta); border-radius: 1px; }
+.fm-amostra-med { width: 1.5em; height: 0; border-top: 1.5px dashed rgba(23, 40, 58, 0.62); }
+
+/* the chart */
+.fm-grafico { --wmax: 24; position: relative; height: calc(2 * var(--wmax) * var(--k) + 2px); touch-action: pan-y; border-radius: 3px; }
+.fm-grafico:focus-visible { outline-offset: 6px; }
+.fm-grade { position: absolute; inset: 0; pointer-events: none; }
+.fm-linha { position: absolute; left: 0; right: 0; height: 0; border-top: 1px solid rgba(23, 40, 58, 0.075); display: block; }
+.fm-linha-b { bottom: calc(50% + var(--v) * var(--k)); }
+.fm-linha-h { top: calc(50% + var(--v) * var(--k)); }
+.fm-linha span { position: absolute; left: 0; top: -0.62em; width: calc(var(--gut) - 9px); text-align: right; font-family: var(--mono); font-size: 0.62rem; line-height: 1.2; color: var(--cinza); }
+.fm-rot-eixo { position: absolute; left: 0; top: 0; width: calc(var(--gut) - 9px); text-align: right; font-size: 0.66rem; font-style: italic; line-height: 1; color: var(--cinza); }
+.fm-eixo { position: absolute; left: 0; right: 0; top: 50%; height: 1px; margin-top: -0.5px; background: var(--tinta); opacity: 0.55; pointer-events: none; }
+.fm-cols { position: absolute; left: var(--gut); right: 0; top: 0; bottom: 0; }
+.fm-col { position: absolute; top: 0; bottom: 0; left: 0; width: 10px; }
+.fm-col.some { pointer-events: none; }
+.fm-col::before { content: ""; position: absolute; inset: 0 -4px; background: rgba(23, 40, 58, 0.075); border-radius: 2px; opacity: 0; transition: opacity 0.15s; }
+.fm-col.ativa::before { opacity: 1; }
+.fm-barra { position: absolute; left: 0; right: 0; display: block; box-sizing: border-box; height: calc(var(--n) * var(--k)); border: 1px dashed transparent; border-radius: 1px; transition: background-color 0.55s, border-color 0.55s; }
+.fm-barra-b { bottom: calc(50% + 1px); background: var(--ben); transform-origin: 50% 100%; }
+.fm-barra-h { top: calc(50% + 1px); background: var(--dan); transform-origin: 50% 0; }
+.fm-barra.fora { background: transparent; border-color: rgba(23, 40, 58, 0.32); }
+.fm-marca { position: absolute; left: -1px; right: -1px; height: 5px; background: var(--tinta); }
+.fm-barra-b .fm-marca { bottom: -1px; }
+.fm-barra-h .fm-marca { top: -1px; }
+.fm-barra.fora .fm-marca { visibility: hidden; }
+.fm-med { position: absolute; left: var(--gut); right: 0; height: 0; border-top: 1.5px dashed rgba(23, 40, 58, 0.62); transform-origin: left center; pointer-events: none; z-index: 2; display: block; }
+.fm-med-b { bottom: calc(50% + 11 * var(--k)); }
+.fm-med-h { top: calc(50% + 14 * var(--k)); }
+
+/* the pair under the chart */
+.fm-leitura { display: grid; gap: 0.35rem; padding: 0.6rem 0.2rem; border-top: 1px solid var(--regua-fraca); border-bottom: 1px solid var(--regua-fraca); }
+.fm-msg { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: baseline; gap: 0 0.7em; margin: 0; }
+.fm-msg .ponto { align-self: start; margin-top: 0.36rem; }
+.fm-txt { font-family: var(--mono); font-size: clamp(12px, 0.72rem, 16px); line-height: 1.5; overflow-wrap: anywhere; }
+.fm-txt mark { background: none; color: inherit; padding: 0; border-bottom: 2px solid var(--tinta); }
+.fm-n { font-size: 0.74rem; color: var(--cinza); white-space: nowrap; }
+
+/* the three ways of looking */
+.fm-passos { display: grid; border-top: 1px solid var(--regua); }
+.fm-passo {
+  display: grid; grid-template-columns: minmax(0, 11.6em) minmax(0, 1fr); gap: 0.5rem 1.3rem; align-items: center; text-align: left;
+  padding: 0.8rem 0.8rem 0.8rem 0.75rem; background: transparent; border: 0; border-bottom: 1px solid var(--regua-fraca); border-left: 3px solid transparent;
+  cursor: pointer; transition: background 0.2s, border-color 0.2s;
+}
+.fm-passo:hover { background: rgba(23, 40, 58, 0.04); }
+.fm-passo[aria-checked="true"] { background: rgba(23, 40, 58, 0.07); border-left-color: var(--azul); }
+.fm-passo-texto { display: grid; gap: 0.22rem; }
+.fm-passo-texto b { font-size: 1.04rem; font-weight: 650; line-height: 1.2; }
+.fm-passo-texto span { font-size: 0.8rem; color: var(--cinza); line-height: 1.32; text-wrap: pretty; }
+.fm-dados { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0.7rem 1.7rem; min-width: 0; }
+.fm-dado { display: grid; gap: 0.25rem; min-width: 0; align-content: start; }
+.fm-par-num { display: inline-flex; align-items: baseline; gap: 0.5em; font-size: 1.5rem; line-height: 1; }
+.fm-par-num b { font-weight: 650; }
+.fm-par-num i { font-style: normal; font-weight: 300; color: rgba(23, 40, 58, 0.32); }
+.fm-par-num .fm-h { color: var(--dan-txt); }
+.fm-par-num .fm-b { color: var(--ben-txt); }
+.fm-par-num .fm-grande { color: var(--tinta); }
+.fm-dado-rot { font-size: 0.76rem; line-height: 1.32; color: var(--cinza); max-width: 17em; text-wrap: pretty; }
+.fm-nota { display: block; font-style: italic; }
+.fm-dado-faixas { flex: 1 1 15.5rem; gap: 0.3rem; }
+.fm-faixa { display: grid; grid-template-columns: 6.4em minmax(48px, 1fr) auto; align-items: center; gap: 0.6em; font-size: 0.8rem; }
+.fm-faixa-rot { color: var(--cinza); }
+.fm-faixa-trilho { position: relative; height: 0.5rem; background: rgba(23, 40, 58, 0.1); border-radius: 1px; }
+.fm-faixa-barra { position: absolute; top: 0; bottom: 0; border-radius: 1px; }
+.fm-faixa-todos { background: rgba(61, 90, 128, 0.45); }
+.fm-faixa-comb { background: var(--azul); }
+.fm-faixa b { font-weight: 650; white-space: nowrap; }
+
+/* thresholds in rem, so that the larger text of big screens switches to the narrow layout at the same point */
+@container (max-width: 32.5rem) {
+  .fm-passo { grid-template-columns: minmax(0, 1fr); }
+  .fm-par-num { font-size: 1.35rem; }
+}
+@container (max-width: 24rem) {
+  .fm-fig { --gut: 28px; }
+  .fm-faixa { grid-template-columns: minmax(0, 1fr) auto; }
+  .fm-faixa-rot { grid-column: 1 / -1; }
+  .fm-faixa-trilho { grid-column: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fm-barra, .fm-col::before { transition: none; }
+}

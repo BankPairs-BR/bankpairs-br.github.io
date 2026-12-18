@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Link preview card (1200x630), rendered into og.png</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/site.css">
+<style>
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; font-size: 16px; }
+  body { display: grid; grid-template-columns: 720px 1fr; align-items: center; background-attachment: scroll; }
+  .moldura { position: absolute; inset: 14px; border: 1px solid var(--regua); outline: 1px solid var(--regua-fraca); outline-offset: -6px; pointer-events: none; }
+  .texto { padding: 0 0 0 64px; display: flex; flex-direction: column; gap: 16px; }
+  .estado-og { margin: 0; font-variant: small-caps; letter-spacing: 0.1em; font-size: 18px; color: var(--azul); }
+  h1 { margin: 0; line-height: 1.04; font-weight: 600; }
+  h1 .nome { display: block; font-size: 62px; letter-spacing: -0.01em; color: var(--tinta); }
+  h1 .resto { display: block; margin-top: 8px; font-size: 30px; font-weight: 500; color: var(--azul); }
+  .lema-og { margin: 4px 0 0; font-style: italic; font-size: 25px; line-height: 1.28; color: var(--tinta); max-width: 600px; }
+  .lema-og b { font-style: normal; font-weight: 600; }
+  .lema-og .b { color: var(--ben-txt); }
+  .lema-og .h { color: var(--dan-txt); }
+  .autores-og { margin: 6px 0 0; font-size: 18px; color: var(--cinza); max-width: 610px; line-height: 1.35; }
+  .moeda { display: flex; justify-content: center; }
+  .moeda img { width: 330px; height: 330px; border-radius: 34px; box-shadow: 0 18px 40px rgba(23, 40, 58, 0.18); }
+</style>
+</head>
+<body>
+<div class="moldura"></div>
+<div class="texto">
+  <p class="estado-og">Under review at AINA 2027</p>
+  <h1><span class="nome">BankPairs-BR</span><span class="resto">Generating Paired Benign and Harmful Messages for Testing Guardrails</span></h1>
+  <p class="lema-og">28,874 pairs in Brazilian Portuguese, each <b class="h">harmful</b> message written as the counterpart of a <b class="b">benign</b> one.</p>
+  <p class="autores-og">Cristhian&nbsp;Kapelinski, Victor&nbsp;Takashi&nbsp;Hayashi, Diego&nbsp;Kreutz, Charles&nbsp;Christian&nbsp;Miers, Beatriz&nbsp;Machado, Diego&nbsp;E.&nbsp;G.&nbsp;Caetano&nbsp;de&nbsp;Oliveira, Milton&nbsp;Pedro&nbsp;Pagliuso&nbsp;Neto, Marcos&nbsp;A.&nbsp;Simplicio&nbsp;Jr.</p>
+</div>
+<div class="moeda"><img src="icone-512.png" alt=""></div>
+</body>
+</html>

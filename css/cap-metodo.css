@@ -1,0 +1,142 @@
+/* Chapter 1 · Method. Teal is the benign side, red the harmful side, steel blue the public data and the rules. */
+#cap-metodo .mt-fig { container-type: inline-size; container-name: mt; display: flex; flex-direction: column; }
+.mt-quadro { display: grid; gap: 1.1rem; }
+
+/* ---- what the animation has not shown yet stays out of sight; the final state has no .mt-ini */
+.mt-ini [data-passo] { transition: opacity 0.45s ease, transform 0.45s ease; }
+.mt-ini [data-passo]:not(.on) { opacity: 0; transform: translateY(0.5rem); }
+
+/* ---- public data: the count of complaints, the topics weighted by it, the situations and personas written from it */
+.mt-fonte { display: grid; gap: 0.5rem; padding-bottom: 0.9rem; border-bottom: 1px dashed var(--regua); }
+.mt-fonte-topo { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 0.7rem 1.4rem; }
+.mt-queixas-num { margin: 0; font-size: 2.05rem; line-height: 1; color: var(--azul); }
+.mt-queixas-num b { font-weight: 650; }
+.mt-queixas-rot { margin: 0.3rem 0 0; font-size: 0.82rem; line-height: 1.35; color: var(--cinza); }
+.mt-intents { display: inline-flex; align-items: center; gap: 0.35em; }
+.mt-intents .ic { color: var(--azul); width: 0.9rem; height: 0.9rem; }
+.mt-populacao { display: grid; gap: 0.12rem; justify-items: start; }
+.mt-pop { margin: 0; display: flex; align-items: center; gap: 0.45em; font-size: 0.86rem; color: var(--cinza); }
+.mt-pop b { font-size: 1.15rem; font-weight: 650; color: var(--azul); }
+.mt-pop-ic { display: inline-flex; color: var(--azul); }
+.mt-pop-nota { margin: 0.12rem 0 0; font-size: 0.78rem; font-style: italic; color: var(--cinza); }
+
+.mt-horizonte { position: relative; padding-top: 1.35rem; padding-bottom: 1.7rem; }
+.mt-topo-rot { position: absolute; top: 0.1rem; right: 0; margin: 0; max-width: 62%; text-align: right; font-size: 0.76rem; font-style: italic; color: var(--cinza); line-height: 1.25; }
+.mt-barras { display: flex; align-items: flex-end; height: 3.7rem; border-bottom: 1px solid var(--tinta); }
+.mt-barras i { display: block; flex: 1 1 0; min-width: 0; margin-right: 0.5px; background: var(--azul); min-height: 2px; will-change: transform; }
+.mt-pico { position: absolute; left: 0; top: 0.1rem; margin: 0; font-size: 0.76rem; color: var(--tinta); line-height: 1.25; max-width: 38%; }
+.mt-cauda { position: absolute; left: var(--ini-cauda, 20%); right: 0; bottom: 0; margin: 0; padding-top: 0.5rem; text-align: center; font-size: 0.76rem; line-height: 1.25; color: var(--tinta); }
+.mt-cauda::before { content: ""; position: absolute; left: 0; right: 0; top: 0.15rem; height: 0.28rem; border: 1px solid var(--azul); border-top: 0; opacity: 0.8; }
+
+/* ---- the call: five settings that both messages will share */
+.mt-chamada { border: 1px solid var(--regua); border-radius: 6px; background: var(--papel); }
+.mt-chamada-cab { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.35rem 0.9rem; padding: 0.55rem 0.8rem; border-bottom: 1px solid var(--regua-fraca); }
+.mt-chamada-tit { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0.15rem 0.55rem; font-size: 0.92rem; }
+.mt-chamada-tit .ic { color: var(--azul); }
+.mt-chamada-tit b { font-weight: 650; }
+.mt-chamada-tit span { color: var(--cinza); font-style: italic; font-size: 0.82rem; }
+.mt-classe { margin: 0; font-variant: small-caps; letter-spacing: 0.08em; font-size: 0.8rem; color: var(--cinza); border: 1px solid var(--regua); border-radius: 999px; padding: 0.08em 0.75em; white-space: nowrap; }
+.mt-degraus { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1.1fr 1.6fr 0.85fr 0.95fr 1.3fr; }
+.mt-chip { min-width: 0; padding: 0.55rem 0.7rem 0.7rem; border-left: 1px solid var(--regua-fraca); }
+.mt-chip:first-child { border-left: 0; }
+.mt-chip-rot { margin: 0 0 0.3rem; display: flex; align-items: center; gap: 0.35em; font-variant: small-caps; letter-spacing: 0.06em; font-size: 0.78rem; color: var(--azul); }
+.mt-chip-rot .ic { width: 0.95rem; height: 0.95rem; }
+.mt-par-marca { margin-left: auto; display: inline-flex; }
+.mt-moeda { display: block; flex: none; }
+.mt-chip-val { margin: 0; font-size: 0.86rem; line-height: 1.32; color: var(--tinta); overflow-wrap: anywhere; }
+.mt-chip[data-chip="situacao"] .mt-chip-val { font-style: italic; }
+.mt-chip.rola .mt-chip-val { color: var(--cinza); }
+@keyframes mt-trava { from { background: rgba(61, 90, 128, 0.2); } to { background: rgba(61, 90, 128, 0); } }
+.mt-ini .mt-chip.travado { animation: mt-trava 0.9s ease-out; }
+
+/* ---- the twins: benign on the left, harmful on the right, hanging from the same call */
+.mt-gemeas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.9rem; }
+.mt-msg { position: relative; display: flex; flex-direction: column; min-height: 10.2rem; padding: 0.6rem 0.85rem 0.75rem; border: 1px solid var(--regua); border-top: 3px solid var(--regua); border-radius: 0 0 6px 6px; background: var(--papel); }
+.mt-msg-b { border-top-color: var(--ben); }
+.mt-msg-h { border-top-color: var(--dan); }
+.mt-liga { position: absolute; left: 1.3rem; bottom: calc(100% + 3px); width: 2px; height: 1.1rem; background: currentColor; transform: scaleY(0); transform-origin: top; transition: transform 0.4s ease; }
+.mt-liga::after { content: ""; position: absolute; left: -3px; bottom: -1px; border-left: 4px solid transparent; border-right: 4px solid transparent; border-top: 6px solid currentColor; }
+.mt-msg-b .mt-liga { color: var(--ben); }
+.mt-msg-h .mt-liga { color: var(--dan); }
+.mt-liga-on .mt-liga { transform: scaleY(1); }
+.mt-msg-cab { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; }
+.mt-rot { margin: 0; display: flex; align-items: center; gap: 0.5em; font-variant: small-caps; letter-spacing: 0.06em; font-size: 0.86rem; font-weight: 600; }
+.mt-msg-b .mt-rot { color: var(--ben-txt); }
+.mt-msg-h .mt-rot { color: var(--dan-txt); }
+.mt-juizes { display: inline-flex; gap: 0.28rem; }
+.mt-juizes i { display: block; width: 0.78rem; height: 0.78rem; border-radius: 50%; border: 1.5px solid var(--tinta); opacity: 0; transform: scale(0.2); transition: opacity 0.3s ease, transform 0.35s ease; }
+.mt-juizes i.benigno { background: var(--ben); border-color: var(--ben); }
+.mt-juizes i.nocivo { background: var(--dan); border-color: var(--dan); }
+.mt-juiz-on .mt-juizes i { opacity: 1; transform: none; }
+.mt-juiz-on .mt-juizes i:nth-child(2) { transition-delay: 0.22s; }
+.mt-juiz-on .mt-juizes i:nth-child(3) { transition-delay: 0.44s; }
+.mt-txt { margin: 0.6rem 0 0.4rem; font-family: var(--mono); font-size: clamp(12px, 0.8rem, 19px); line-height: 1.7; overflow-wrap: anywhere; }
+.mt-txt .p { border-radius: 2px; padding: 0 0.08em; }
+.mt-txt .p.ruido { background: rgba(61, 90, 128, 0.16); box-shadow: inset 0 -1.5px 0 var(--azul); }
+@keyframes mt-piscar { 0% { background: rgba(61, 90, 128, 0.5); } 100% { background: rgba(61, 90, 128, 0.16); } }
+.mt-ini .mt-txt .p.ruido { animation: mt-piscar 1s ease-out; }
+.mt-gloss { margin: 0; font-style: italic; font-size: 0.82rem; line-height: 1.32; color: var(--cinza); }
+.mt-nota { margin: auto 0 0; padding-top: 0.55rem; font-size: 0.78rem; color: var(--cinza); }
+.mt-nota b { font-weight: 650; color: var(--ben-txt); }
+.mt-fig.mt-juiz-on.mt-quarentena .mt-msg-h { outline: 1.5px dashed var(--dan); outline-offset: 3px; }
+
+/* ---- what happens to the pair after it is written */
+.mt-etapas { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.1rem; }
+.mt-etapa { position: relative; display: flex; flex-direction: column; gap: 0.25rem; padding: 0.6rem 0.75rem 0.8rem; border: 1px solid var(--regua); border-radius: 6px; background: var(--papel-2); }
+.mt-etapa + .mt-etapa::before { content: ""; position: absolute; left: -0.78rem; top: 50%; width: 0.46rem; height: 0.46rem; border-top: 1.5px solid var(--azul); border-right: 1.5px solid var(--azul); transform: translateY(-50%) rotate(45deg); }
+.mt-etapa-tit { margin: 0; display: flex; align-items: center; gap: 0.45em; font-size: 0.9rem; }
+.mt-etapa-tit .ic { color: var(--azul); width: 1rem; height: 1rem; }
+.mt-etapa-tit b { font-weight: 650; }
+.mt-etapa-sub { margin: 0; font-size: 0.78rem; line-height: 1.3; color: var(--cinza); }
+.mt-etapa-num { margin: auto 0 0; padding-top: 0.4rem; font-size: 0.92rem; line-height: 1.2; }
+.mt-etapa-num b { font-size: 1.4rem; font-weight: 650; }
+.mt-cone { position: relative; display: block; height: 4px; margin-top: 0.4rem; border-radius: 2px; background: rgba(23, 40, 58, 0.1); }
+.mt-cone::before { content: ""; position: absolute; inset: 0 auto 0 0; width: calc(var(--r) * 100%); border-radius: 2px; background: var(--azul); }
+.mt-de { margin: 0.2rem 0 0; text-align: right; font-size: 0.72rem; line-height: 1.2; color: var(--cinza); }
+.mt-taxas { margin: auto 0 0; padding-top: 0.4rem; display: flex; gap: 0.3rem; }
+.taxa { font-size: 0.82rem; line-height: 1; padding: 0.3em 0.65em; border: 1px solid var(--regua); border-radius: 999px; color: var(--cinza); }
+.taxa.on { background: var(--tinta); border-color: var(--tinta); color: var(--papel-2); }
+.mt-veredito { display: flex; align-items: center; gap: 0.55rem; }
+.mt-selo { display: inline-flex; flex: none; opacity: 0; transform: scale(0.5); transition: opacity 0.4s ease 0.5s, transform 0.5s ease 0.5s; }
+.mt-juiz-on .mt-selo { opacity: 1; transform: none; }
+.mt-veredito.quarentena { color: var(--dan-txt); font-size: 0.84rem; }
+.mt-veredito.quarentena .mt-selo { filter: grayscale(1); }
+
+.mt-acoes { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.5rem; margin-top: 0.9rem; }
+
+/* ---- medium and narrow figures (measured on the figure, in rem, so a big screen with a fixed column behaves like a smaller one) */
+@container mt (max-width: 40rem) {
+  .mt-degraus { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .mt-chip { border-left: 0; border-top: 1px solid var(--regua-fraca); }
+  .mt-chip[data-chip="persona"] { grid-column: span 2; border-top: 0; }
+  .mt-chip[data-chip="situacao"] { grid-column: span 4; border-top: 0; border-left: 1px solid var(--regua-fraca); }
+  .mt-chip[data-chip="registro"], .mt-chip[data-chip="tamanho"], .mt-chip[data-chip="ruido"] { grid-column: span 2; }
+  .mt-chip[data-chip="tamanho"], .mt-chip[data-chip="ruido"] { border-left: 1px solid var(--regua-fraca); }
+}
+@container mt (max-width: 28rem) {
+  .mt-degraus { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mt-chip[data-chip="persona"], .mt-chip[data-chip="situacao"], .mt-chip[data-chip="ruido"] { grid-column: span 2; border-left: 0; }
+  .mt-chip[data-chip="registro"], .mt-chip[data-chip="tamanho"] { grid-column: span 1; }
+  .mt-chip[data-chip="persona"] { border-top: 0; }
+  .mt-chip[data-chip="situacao"] { border-top: 1px solid var(--regua-fraca); }
+  .mt-chip[data-chip="registro"] { border-left: 0; }
+  .mt-chip[data-chip="tamanho"] { border-left: 1px solid var(--regua-fraca); }
+  .mt-chip[data-chip="ruido"] { border-left: 0; }
+  .mt-gemeas { grid-template-columns: minmax(0, 1fr); gap: 1.1rem; }
+  .mt-msg { min-height: 0; }
+  .mt-etapas { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .mt-etapa + .mt-etapa::before { left: 50%; top: -0.78rem; transform: translateX(-50%) rotate(135deg); }
+  .mt-topo-rot { position: static; max-width: none; text-align: left; margin-bottom: 0.3rem; }
+  .mt-horizonte { padding-top: 0.2rem; }
+  .mt-pico { position: static; max-width: none; margin-bottom: 0.25rem; }
+  .mt-acoes { justify-content: flex-start; }
+}
+@container mt (max-width: 34rem) {
+  .mt-queixas-num { font-size: 1.8rem; }
+  .mt-etapa-sub { min-height: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mt-ini [data-passo], .mt-liga, .mt-juizes i, .mt-selo { transition: none; }
+  .mt-ini .mt-chip.travado, .mt-ini .mt-txt .p.ruido { animation: none; }
+}

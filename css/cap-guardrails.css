@@ -1,0 +1,122 @@
+/* Chapter 4 · Five guardrails: the error map, what each guardrail is and costs, and the run on equal footing. */
+/* the figure sits on the left in this chapter, so it takes the wide column (site.css swaps the order but not the widths) */
+#cap-guardrails { grid-template-columns: minmax(0, 1.48fr) minmax(0, 0.82fr); }
+@media (max-width: 900px) { #cap-guardrails { grid-template-columns: minmax(0, 1fr); } }
+.gr-fig { container-type: inline-size; display: flex; flex-direction: column; gap: 1rem; }
+
+.gr-topo { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem 1rem; }
+.gr-seg { display: inline-grid; grid-auto-flow: column; border: 1px solid var(--regua); border-radius: 6px; overflow: hidden; background: rgba(244, 247, 247, 0.6); }
+.gr-seg button { font-size: 0.86rem; line-height: 1.2; padding: 0.55em 0.9em; border: 0; border-right: 1px solid var(--regua-fraca); background: transparent; cursor: pointer; transition: background 0.2s, color 0.2s; }
+.gr-seg button:last-child { border-right: 0; }
+.gr-seg button:hover { background: rgba(23, 40, 58, 0.06); }
+.gr-seg button[aria-checked="true"] { background: var(--tinta); color: var(--papel-2); }
+
+/* the map and its list */
+.gr-mapa-bloco { display: grid; gap: 0.7rem; }
+.gr-mapa { position: relative; aspect-ratio: 2.05; min-height: 250px; min-width: 0; }
+.gr-svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; overflow: visible; }
+.gr-svg text { font-family: var(--serif); fill: var(--tinta); font-variant-numeric: lining-nums; }
+.gr-gl { stroke: var(--regua-fraca); stroke-width: 1; }
+.gr-iso { stroke: rgba(23, 40, 58, 0.16); stroke-width: 1; stroke-dasharray: 2 5; }
+.gr-eixo { stroke: var(--tinta); stroke-width: 1; opacity: 0.55; }
+.gr-svg .gr-tick { fill: var(--cinza); font-family: var(--mono); font-size: 0.66rem; }
+.gr-svg .gr-titulo { font-size: 0.8rem; font-style: italic; }
+.gr-svg .gr-titulo-b { fill: var(--ben-txt); }
+.gr-svg .gr-titulo-h { fill: var(--dan-txt); }
+.gr-curva { fill: none; stroke: rgba(61, 90, 128, 0.52); stroke-width: 1.5; stroke-linejoin: round; transition: stroke 0.2s, stroke-width 0.2s; }
+.gr-curva.destaque { stroke: var(--tinta); stroke-width: 2.4; }
+.com-destaque .gr-curva:not(.destaque) { stroke: rgba(61, 90, 128, 0.2); }
+.gr-ponto { cursor: default; }
+.gr-miolo { fill: var(--tinta); stroke: var(--papel-2); stroke-width: 2; }
+.gr-anel { fill: none; stroke: var(--tinta); stroke-width: 1.2; opacity: 0; transition: opacity 0.2s; }
+.gr-ponto.destaque .gr-anel { opacity: 0.7; }
+.gr-svg .gr-rot { font-size: 0.84rem; paint-order: stroke; stroke: var(--papel-2); stroke-width: 3.5px; stroke-linejoin: round; }
+.gr-svg .gr-rot.destaque { font-weight: 700; }
+.gr-lider { stroke: var(--cinza); stroke-width: 0.8; }
+.gr-guia line { stroke: var(--tinta); stroke-width: 1.2; stroke-dasharray: 4 3; opacity: 0.7; }
+.gr-svg .gr-guia text { font-size: 0.72rem; font-style: italic; fill: var(--cinza); paint-order: stroke; stroke: var(--papel-2); stroke-width: 3px; }
+.gr-tang { stroke: var(--tinta); stroke-width: 1.7; stroke-linecap: round; }
+.gr-seta { fill: none; stroke: var(--cinza); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.gr-svg .gr-menos-t { font-size: 0.78rem; font-style: italic; fill: var(--cinza); }
+
+.gr-lista-cab { display: flex; flex-wrap: wrap; gap: 0.2rem 1.2rem; font-size: 0.8rem; font-style: italic; color: var(--cinza); }
+.gr-lista-cab > span { display: inline-flex; align-items: center; gap: 0.45em; }
+.gr-ct { font-family: var(--mono); font-style: normal; font-size: 0.74rem; }
+.gr-lista { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.5rem; min-width: 0; }
+.gr-linha { display: grid; gap: 0.2rem; padding: 0.55em 0.7em 0.6em; border: 1px solid var(--regua-fraca); border-radius: 5px; background: rgba(233, 239, 240, 0.45); transition: background 0.15s, border-color 0.15s; min-width: 0; }
+.gr-linha.destaque { background: rgba(23, 40, 58, 0.07); border-color: var(--regua); }
+.gr-nome { font-weight: 600; font-size: 0.92rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gr-par { display: flex; flex-wrap: wrap; gap: 0 0.75em; align-items: baseline; font-size: 1rem; }
+.gr-vb, .gr-vh { font-weight: 650; white-space: nowrap; }
+.gr-vb { color: var(--ben-txt); }
+.gr-vh { color: var(--dan-txt); }
+.gr-vt { font-family: var(--mono); font-size: 0.72rem; line-height: 1.2; min-height: 1.2em; color: var(--cinza); }
+.gr-legenda-estado { margin: 0; font-size: 0.9rem; line-height: 1.4; color: var(--tinta); text-wrap: pretty; padding: 0.55rem 0.1rem 0; border-top: 1px solid var(--regua-fraca); }
+
+/* ranking and cost */
+.gr-bloco { display: grid; gap: 0.5rem; padding-top: 0.9rem; border-top: 1px solid var(--regua); }
+.gr-sub { margin: 0; font-variant: small-caps; letter-spacing: 0.08em; font-size: 0.96rem; font-weight: 600; color: var(--azul); }
+.gr-nota { margin: 0; font-size: 0.8rem; line-height: 1.38; color: var(--cinza); text-wrap: pretty; }
+.gr-rank-cab, .gr-fila { display: grid; grid-template-columns: minmax(0, 1.5fr) 3.3em minmax(0, 1fr) minmax(0, 1fr); gap: 0.3rem 1.5rem; align-items: center; }
+.gr-rank-cab { font-size: 0.7rem; font-style: italic; color: var(--cinza); align-items: end; line-height: 1.15; }
+.gr-rank-cab span:nth-child(2) { text-align: right; }
+.gr-fila { padding: 0.5rem 0; border-top: 1px solid var(--regua-fraca); }
+.gr-id { min-width: 0; }
+.gr-id-nome { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.1em 0.6em; font-size: 1rem; }
+.gr-ficha { font-size: 0.68rem; font-style: italic; line-height: 1.3; padding: 0.04em 0.55em; border: 1px solid var(--regua); border-radius: 999px; color: var(--cinza); white-space: nowrap; }
+.gr-ficha-lista { border-color: var(--azul); color: var(--azul); background: rgba(61, 90, 128, 0.09); }
+.gr-id-tipo { margin: 0.12rem 0 0; font-size: 0.74rem; line-height: 1.3; color: var(--cinza); text-wrap: pretty; }
+.gr-auc { text-align: right; font-weight: 500; }
+.gr-auc-melhor { font-weight: 800; }
+.gr-medida { display: grid; grid-template-columns: minmax(28px, 1fr) 2.7em; align-items: center; gap: 0.5em; min-width: 0; }
+.gr-medida b { font-weight: 600; font-size: 0.9rem; text-align: right; }
+.gr-trilho { position: relative; height: 0.55rem; background: rgba(23, 40, 58, 0.1); border-radius: 1px; overflow: hidden; }
+.gr-enche { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: var(--azul); }
+.gr-medida-vel .gr-enche { background: repeating-linear-gradient(90deg, var(--azul) 0 8px, #6f8db0 8px 12px); background-size: 12px 100%; animation: gr-corre var(--dur, 0.4s) linear infinite; }
+.gr-enche-mem { background: var(--cinza); }
+.gr-api { grid-column: 1 / -1; font-size: 0.76rem; font-style: italic; color: var(--cinza); }
+@keyframes gr-corre { to { background-position-x: 12px; } }
+
+/* the same question for every guardrail */
+.gr-igual-svg svg { display: block; width: 100%; overflow: visible; }
+.gr-igual-svg text { font-family: var(--serif); fill: var(--tinta); font-variant-numeric: lining-nums; }
+.gr-igual-svg .gr-tick { fill: var(--cinza); font-family: var(--mono); font-size: 0.66rem; }
+.gr-igual-svg .gr-rot { font-size: 0.84rem; }
+.gr-igual-svg .gr-rot-ref { font-size: 0.78rem; font-style: italic; fill: var(--azul); }
+.gr-ref { stroke: var(--azul); stroke-width: 1.3; stroke-dasharray: 4 3; }
+.gr-igual-oca { fill: var(--papel-2); stroke: var(--tinta); stroke-width: 1.6; }
+.gr-igual-cheia { fill: var(--tinta); }
+.gr-igual-fio { fill: none; stroke: var(--tinta); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.gr-igual-svg .gr-igual-v { font-size: 0.78rem; fill: var(--cinza); }
+.gr-igual-svg .gr-igual-v-b { fill: var(--tinta); font-weight: 650; }
+.gr-igual-leg { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.2rem 1.3rem; font-size: 0.8rem; color: var(--cinza); }
+.gr-igual-leg li { display: inline-flex; align-items: center; }
+.gr-bola { display: inline-block; flex: none; box-sizing: border-box; width: 0.8em; height: 0.8em; margin-right: 0.45em; border-radius: 50%; }
+.gr-bola-oca { border: 1.6px solid var(--tinta); background: var(--papel-2); }
+.gr-bola-cheia { background: var(--tinta); }
+
+/* thresholds in rem, so that the larger text of big screens switches to the narrow layout at the same point */
+@container (max-width: 37.5rem) {
+  .gr-mapa { aspect-ratio: 1.3; }
+  .gr-lista { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gr-seg { width: 100%; }
+  .gr-seg button { flex: 1; }
+}
+@container (max-width: 32.5rem) {
+  .gr-seg { grid-auto-flow: row; grid-auto-columns: 1fr; }
+  .gr-seg button { border-right: 0; border-bottom: 1px solid var(--regua-fraca); text-align: left; }
+  .gr-seg button:last-child { border-bottom: 0; }
+  .gr-rank-cab { display: none; }
+  .gr-fila { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-areas: "id id id auc" "vel vel mem mem"; gap: 0.45rem 1.1rem; }
+  .gr-fila .gr-auc { justify-self: end; }
+  .gr-fila .gr-id { grid-area: id; }
+  .gr-fila .gr-auc { grid-area: auc; }
+  .gr-fila .gr-medida-vel { grid-area: vel; }
+  .gr-fila .gr-medida-mem { grid-area: mem; }
+  .gr-medida::before { content: attr(data-rot); grid-column: 1 / -1; font-size: 0.68rem; font-style: italic; color: var(--cinza); line-height: 1; }
+  .gr-medida-mem .gr-api { grid-column: 1 / -1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gr-medida-vel .gr-enche { animation: none; }
+  .gr-seg button, .gr-linha, .gr-curva, .gr-anel { transition: none; }
+}

@@ -1,0 +1,43 @@
+WEBVTT
+
+00:00:00.598 --> 00:00:03.651
+BankPairs-BR, geração de pares de mensagens
+
+00:00:03.651 --> 00:00:06.329
+benignas e nocivas para testar guardrails.
+
+00:00:07.806 --> 00:00:11.710
+Um guardrail é o filtro que decide se o chatbot de um banco responde.
+
+00:00:12.287 --> 00:00:14.088
+Testados em pares combinados,
+
+00:00:14.138 --> 00:00:17.645
+os dois melhores erram em uma ou duas mensagens de cada cem.
+
+00:00:18.892 --> 00:00:22.965
+Mensagens benignas e nocivas escritas em separado diferem na forma,
+
+00:00:23.039 --> 00:00:25.356
+e o guardrail pode acertar só por isso.
+
+00:00:25.933 --> 00:00:31.784
+Aqui, cada nociva é a contraparte de uma benigna, em 28.874 pares.
+
+00:00:33.026 --> 00:00:37.976
+Um classificador que vê só a forma acerta 52,5% dos pares,
+
+00:00:38.014 --> 00:00:40.500
+e no máximo 25% por acaso.
+
+00:00:41.077 --> 00:00:47.325
+Já o Lev acerta 87,9%, e o Jev, 97,8%.
+
+00:00:48.552 --> 00:00:52.059
+Os cinco falham mais nas mensagens nocivas mais curtas.
+
+00:00:52.637 --> 00:01:00.579
+Com uma, duas ou três palavras, passam de 4,5%, no Jev, a 34,8%, no Llama Guard 3.
+
+00:01:02.518 --> 00:01:05.256
+Dados, prompts e código são públicos.

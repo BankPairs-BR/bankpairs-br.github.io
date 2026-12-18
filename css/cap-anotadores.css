@@ -1,0 +1,105 @@
+/* Chapter 5, Two annotators. Part one: one tick per message, grouped by how the 360 messages were drawn (above the line the
+   answer of reader A, below it the answer of reader B). Part two: the paper's Table 4 as bars. Sizes in rem. */
+#cap-anotadores .an-fig {
+  --nome: 6.4rem;
+  --rot: 8.6rem;        /* width of the stratum names in the tick rows */
+  --cc: 8.6rem;         /* width of one reader's cell in the table, set from the script in the side-by-side layout */
+  --sw: rgba(61, 90, 128, 0.12);
+  display: grid; gap: 1.2rem;
+}
+#cap-anotadores .an-barra { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; }
+#cap-anotadores .an-titulo { margin: 0; flex: 1 1 16em; font-style: italic; font-weight: 600; font-size: 1rem; line-height: 1.25; color: var(--azul); text-wrap: balance; }
+#cap-anotadores .an-ph { margin: 0 0 0.45rem; padding-top: 0.5rem; border-top: 1px solid var(--tinta); }
+#cap-anotadores .an-pt { margin: 0; font-size: 0.98rem; font-weight: 650; line-height: 1.2; }
+#cap-anotadores .an-ps { margin: 0.12rem 0 0; font-style: italic; font-size: 0.8rem; line-height: 1.3; color: var(--cinza); }
+
+/* ---- the ticks */
+#cap-anotadores .an-sismo { display: grid; }
+#cap-anotadores .an-linha {
+  display: grid; grid-template-columns: var(--rot) 0.95rem minmax(0, 1fr); align-items: center; column-gap: 0.3rem;
+  height: 3.1rem; border-bottom: 1px solid var(--regua-fraca); position: relative; transition: background 0.8s, box-shadow 0.8s;
+}
+#cap-anotadores .an-linha:last-child { border-bottom: 0; }
+#cap-anotadores .an-linha[data-e="S5"] { border-top: 1px dashed var(--regua); }
+#cap-anotadores .an-linha[data-e="S5"] .an-area { opacity: 0.8; }
+#cap-anotadores .an-pronto .an-linha[data-e="S1"] { background: var(--sw); box-shadow: inset 3px 0 0 rgba(61, 90, 128, 0.6); }
+#cap-anotadores .an-rot { margin: 0; display: grid; gap: 0.1rem; padding-left: 0.3rem; line-height: 1.12; }
+#cap-anotadores .an-rot-n { font-size: 0.8rem; text-wrap: balance; }
+#cap-anotadores .an-rot-m { font-size: 0.72rem; font-style: italic; color: var(--cinza); }
+#cap-anotadores .an-ab { display: grid; grid-template-rows: 1fr 1fr; align-self: stretch; font-size: 0.62rem; font-style: italic; color: var(--cinza); line-height: 1; text-align: center; }
+#cap-anotadores .an-ab i { display: flex; align-items: center; justify-content: center; font-style: italic; }
+#cap-anotadores .an-area { position: relative; height: var(--hf, 2.7rem); min-width: 0; }
+#cap-anotadores .an-fita { display: block; height: var(--hf, 2.7rem); overflow: visible; }
+#cap-anotadores .an-eixo { stroke: var(--tinta); stroke-opacity: 0.35; stroke-width: 1; vector-effect: non-scaling-stroke; }
+#cap-anotadores .an-t { transition: opacity 0.3s; }
+#cap-anotadores .an-c-b { fill: var(--ben); }
+#cap-anotadores .an-c-h { fill: var(--dan); }
+#cap-anotadores .an-c-n { fill: #7f8a92; }
+#cap-anotadores .an-t:not(.dif) { fill-opacity: 0.5; }
+#cap-anotadores .an-solo-a .an-tb, #cap-anotadores .an-solo-b .an-ta { opacity: 0.12; }
+
+#cap-anotadores .an-leg { margin: 0.55rem 0 0; display: grid; gap: 0.3rem; font-size: 0.8rem; line-height: 1.3; color: var(--cinza); }
+#cap-anotadores .an-leg-l { display: flex; flex-wrap: wrap; align-items: center; gap: 0.2rem 1rem; margin: 0; }
+#cap-anotadores .an-leg-i { display: inline-flex; align-items: center; gap: 0.4em; }
+#cap-anotadores .an-k { display: inline-block; width: 0.28rem; flex: none; border-radius: 0.5px; }
+#cap-anotadores .an-k-b { background: var(--ben); } #cap-anotadores .an-k-h { background: var(--dan); } #cap-anotadores .an-k-n { background: #7f8a92; }
+#cap-anotadores .an-k-c { height: 0.45rem; opacity: 0.5; } #cap-anotadores .an-k-l { height: 1.05rem; }
+#cap-anotadores .an-leg-i .an-k-x { background: var(--cinza); }
+#cap-anotadores .an-quem { display: inline-flex; align-items: center; gap: 2px; padding: 3px; border: 1px solid var(--regua); border-radius: 999px; background: rgba(244, 247, 247, 0.6); }
+#cap-anotadores .an-quem button {
+  font-size: 0.78rem; line-height: 1; padding: 0.5em 0.85em; border: 0; border-radius: 999px; white-space: nowrap;
+  background: transparent; color: var(--azul); cursor: pointer; transition: background 0.2s, color 0.2s;
+}
+#cap-anotadores .an-quem button:hover { color: var(--tinta); background: rgba(61, 90, 128, 0.1); }
+#cap-anotadores .an-quem button[aria-pressed="true"] { background: var(--tinta); color: var(--papel-2); }
+
+/* ---- the table */
+#cap-anotadores .an-tabs { display: grid; gap: 1rem; }
+#cap-anotadores .an-ancha .an-tabs { grid-template-columns: calc(var(--nome) + 2 * var(--cc)) calc(2 * var(--cc)); column-gap: 1.3rem; align-items: start; }
+#cap-anotadores .an-bloco { min-width: 0; display: grid; grid-template-columns: var(--nome) repeat(2, minmax(0, 1fr)); grid-template-rows: auto 1.6rem repeat(6, 1.85rem); }
+#cap-anotadores .an-ancha .an-bloco { grid-template-rows: 3.2rem 1.6rem repeat(6, 1.85rem); }
+#cap-anotadores .an-ancha .an-btit { align-self: end; }
+#cap-anotadores .an-ancha .an-bloco[data-b="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+#cap-anotadores .an-ancha .an-bloco[data-b="2"] .an-nome, #cap-anotadores .an-ancha .an-bloco[data-b="2"] .an-vazio { display: none; }
+#cap-anotadores .an-btit { grid-column: 1 / -1; grid-row: auto; height: auto; margin: 0 0 0.25rem; padding-bottom: 0.3rem; border-bottom: 1px solid var(--regua); }
+#cap-anotadores .an-btit p { margin: 0; line-height: 1.2; }
+#cap-anotadores .an-bt { display: flex; align-items: center; gap: 0.45em; font-size: 0.9rem; font-weight: 650; text-wrap: balance; }
+#cap-anotadores .an-bs { font-size: 0.78rem; font-style: italic; color: var(--cinza); margin-top: 0.1rem; }
+#cap-anotadores .an-sw { display: inline-block; width: 0.22rem; height: 1rem; border-radius: 1px; background: rgba(61, 90, 128, 0.6); flex: none; }
+#cap-anotadores .an-btit-b { grid-row: 1; }
+#cap-anotadores .an-ch { display: flex; align-items: center; justify-content: center; font-size: 0.78rem; color: var(--cinza); height: 1.5rem; }
+#cap-anotadores .an-ch b { font-weight: 650; color: var(--tinta); margin-right: 0.3em; }
+#cap-anotadores .an-nome { display: flex; align-items: center; padding-right: 0.4rem; font-size: 0.92rem; line-height: 1.05; border-bottom: 1px solid var(--regua-fraca); }
+#cap-anotadores .an-nome.an-rotulo { font-style: italic; }
+#cap-anotadores .an-cel { display: grid; grid-template-columns: minmax(0, 1fr) 3.1rem; align-items: center; column-gap: 0.4rem; padding: 0 0.1rem 0 0.35rem; border-bottom: 1px solid var(--regua-fraca); transition: opacity 0.3s; }
+#cap-anotadores .an-sep { border-bottom-color: var(--regua); }
+#cap-anotadores .an-trilho { position: relative; height: 0.55rem; background: rgba(23, 40, 58, 0.1); border-radius: 1px; }
+#cap-anotadores .an-trilho i { position: absolute; left: 0; top: 0; bottom: 0; width: var(--w, 100%); background: var(--azul); border-radius: 1px; }
+#cap-anotadores .an-cel.best .an-trilho i { background: var(--tinta); }
+#cap-anotadores .an-rotulo-c .an-trilho i { background: repeating-linear-gradient(135deg, var(--cinza) 0 2px, #b8c1c6 2px 4px); }
+#cap-anotadores .an-ic { position: absolute; top: 50%; height: 3px; margin-top: -1.5px; background: var(--tinta); border-radius: 2px; opacity: 0; }
+#cap-anotadores .an-ic::before, #cap-anotadores .an-ic::after { content: ""; position: absolute; top: -3px; bottom: -3px; width: 1px; background: var(--tinta); }
+#cap-anotadores .an-ic::before { left: 0; } #cap-anotadores .an-ic::after { right: 0; }
+#cap-anotadores .an-pronto .an-ic { opacity: 0.85; transition: opacity 0.8s; }
+#cap-anotadores .an-v { text-align: right; font-size: 0.88rem; line-height: 1; white-space: nowrap; }
+#cap-anotadores .an-cel.best .an-v { font-weight: 700; }
+#cap-anotadores .an-v sup { font-size: 0.6rem; font-style: italic; color: var(--cinza); margin-left: 0.12em; vertical-align: 0.35em; line-height: 0; font-weight: 400; }
+#cap-anotadores .an-solo-a .an-cb, #cap-anotadores .an-solo-b .an-ca { opacity: 0.22; }
+
+#cap-anotadores .cap-numeros { display: flex; flex-wrap: wrap; gap: 1rem 2.4rem; margin: 1.5rem 0 0; }
+#cap-anotadores .cn { display: flex; align-items: stretch; gap: 0.6em; margin: 0; }
+#cap-anotadores .cn-txt { display: grid; line-height: 1.15; }
+#cap-anotadores .cn-num { font-size: 2.05rem; font-weight: 650; line-height: 1; color: var(--azul); }
+#cap-anotadores .cn-rot { font-size: 0.84rem; color: var(--cinza); margin-top: 0.25em; max-width: 14em; text-wrap: balance; }
+#cap-anotadores .cn-pino { display: block; width: 0.42em; flex: none; border-radius: 2px; background: linear-gradient(90deg, #2d4663, var(--azul) 60%, #6a86ab); }
+
+@media (max-width: 560px) {
+  #cap-anotadores .an-fig { --nome: 5.6rem; }
+  #cap-anotadores .an-fig { --hf: 1.9rem; }
+  #cap-anotadores .an-linha { grid-template-columns: 0.95rem minmax(0, 1fr); grid-template-rows: auto 1.9rem; height: auto; padding-top: 0.25rem; }
+  #cap-anotadores .an-rot { grid-column: 1 / -1; grid-row: 1; display: flex; gap: 0.5em; align-items: baseline; padding-left: 0; }
+  #cap-anotadores .an-ab { grid-row: 2; grid-column: 1; }
+  #cap-anotadores .an-area { grid-row: 2; grid-column: 2; }
+  #cap-anotadores .an-nome { font-size: 0.82rem; }
+  #cap-anotadores .an-cel { grid-template-columns: minmax(0, 1fr) 2.9rem; padding-left: 0.2rem; }
+}

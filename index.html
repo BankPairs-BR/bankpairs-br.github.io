@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BankPairs-BR: Generating Paired Benign and Harmful Messages for Testing Guardrails</title>
+<meta name="description" content="BankPairs-BR is a dataset of 28,874 pairs of banking messages in Brazilian Portuguese, each harmful message written as the counterpart of a benign one, to test the guardrails of bank chatbots.">
+<meta name="theme-color" content="#e9eff0">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="BankPairs-BR: Generating Paired Benign and Harmful Messages for Testing Guardrails">
+<meta property="og:description" content="28,874 pairs of banking messages in Brazilian Portuguese, each harmful message written as the counterpart of a benign one. Tested on matched pairs, the best guardrails err on one to two messages in a hundred, and fail most on the shortest.">
+<meta property="og:url" content="https://bankpairs-br.github.io/">
+<meta property="og:image" content="https://bankpairs-br.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/eb-garamond-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/courier-prime-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="pular" href="#conteudo" data-t="pular">Skip to content</a>
+
+<header class="topo" id="topo">
+  <a class="marca" href="#inicio" data-ta="marca-rotulo" aria-label="BankPairs-BR, start of the page">
+    <img class="marca-ficha" src="assets/logos/marca.png" alt="" width="32" height="32">
+    <span>BankPairs-BR</span>
+  </a>
+  <nav class="nav" aria-label="Sections" data-ta="nav-rotulo">
+    <a href="#inicio" data-t="nav-inicio">Overview</a>
+    <a href="#resumo" data-t="nav-resumo">Abstract</a>
+    <a href="#cap-metodo" data-t="nav-resultados">Results</a>
+    <a href="#video" data-t="nav-video">Video</a>
+    <a href="#citar">BibTeX</a>
+  </nav>
+  <div class="linguas" role="group" aria-label="Language" data-ta="linguas-rotulo">
+    <span class="linguas-ic" data-icone="globe" aria-hidden="true"></span>
+    <button type="button" data-lingua="en" aria-pressed="true" title="English" lang="en">EN</button>
+    <button type="button" data-lingua="pt" aria-pressed="false" title="Português" lang="pt-BR">PT</button>
+    <button type="button" data-lingua="es" aria-pressed="false" title="Español" lang="es">ES</button>
+  </div>
+</header>
+
+<main id="conteudo">
+<section class="abertura" id="inicio" aria-labelledby="titulo">
+
+  <div class="cabeca">
+    <h1 id="titulo"><span class="nome">BankPairs-BR</span><span class="resto" data-t="titulo-resto">Generating Paired Benign and Harmful Messages for Testing Guardrails</span></h1>
+    <p class="lema" data-t="lema">Tested on matched pairs, the best bank-chatbot filters err on one to two messages in a hundred, and fail most on the shortest.</p>
+    <p class="glosa" data-t="glosa">A guardrail is the filter that decides whether a bank’s chatbot may answer a message.</p>
+  </div>
+
+  <figure class="figura" id="figura" aria-labelledby="fig-titulo">
+    <h2 class="so-leitor" id="fig-titulo" data-t="fig-titulo">Five guardrails and a form-only classifier, tested on the 28,874 valid pairs</h2>
+
+    <div class="par" id="par">
+      <div class="par-cab">
+        <p class="par-titulo"><span id="par-titulo" data-t="par-titulo">A pair from BankPairs-BR</span></p>
+        <p class="par-nota" id="par-nota" data-t="par-nota">Same customer, same situation, same register and length. The harmful message differs mainly in the request.</p>
+      </div>
+      <div class="par-corpo" id="par-corpo">
+        <div class="msg">
+          <p class="msg-rot"><i class="ponto ponto-b"></i><span data-t="rot-b">Benign</span></p>
+          <p class="msg-txt" id="txt-b" lang="pt-BR"></p>
+        </div>
+        <svg class="fios" id="fios" aria-hidden="true" focusable="false"></svg>
+        <div class="msg">
+          <p class="msg-rot"><i class="ponto ponto-h"></i><span data-t="rot-h">Harmful counterpart</span></p>
+          <p class="msg-txt" id="txt-h" lang="pt-BR"></p>
+        </div>
+      </div>
+      <div class="par-gl" id="par-gl">
+        <p class="gl-linha" id="gl-1"><i class="ponto ponto-b"></i><span></span></p>
+        <p class="gl-linha" id="gl-2"><i class="ponto ponto-h"></i><span></span><button type="button" class="par-voltar" id="par-voltar" hidden data-t="par-voltar">Back to the paper’s example</button></p>
+      </div>
+    </div>
+
+    <div class="palco" id="palco">
+      <canvas id="campo" role="img" tabindex="0" aria-label="" data-ta="canvas-rotulo"></canvas>
+      <svg class="guia" id="guia" aria-hidden="true" focusable="false"><path d=""/></svg>
+      <div class="aneis" id="aneis">
+        <p class="aneis-titulo" data-t="aneis-titulo">Words in the harmful message</p>
+        <ol>
+          <li data-anel="0"><svg viewBox="0 0 28 28" aria-hidden="true"></svg><span data-t="anel-0">1 to 3</span></li>
+          <li data-anel="1"><svg viewBox="0 0 28 28" aria-hidden="true"></svg><span data-t="anel-1">4 to 8</span></li>
+          <li data-anel="2"><svg viewBox="0 0 28 28" aria-hidden="true"></svg><span data-t="anel-2">9 to 14</span></li>
+          <li data-anel="3"><svg viewBox="0 0 28 28" aria-hidden="true"></svg><span data-t="anel-3">15 to 24</span></li>
+          <li data-anel="4"><svg viewBox="0 0 28 28" aria-hidden="true"></svg><span data-t="anel-4">25 or more</span></li>
+        </ol>
+      </div>
+      <div class="leg-valores">
+        <p class="leg-total"><b class="num" id="v-pares">28,874</b><span data-t="leg-pares">valid pairs</span></p>
+        <p class="leg-item leg-item-b"><i class="peg peg-b" aria-hidden="true"></i><span class="leg-txt"><b class="num" id="v-ben">0</b><span class="leg-nome" data-t="leg-ben">Benign message blocked</span></span></p>
+        <p class="leg-item leg-item-h"><i class="peg peg-h" aria-hidden="true"></i><span class="leg-txt"><b class="num" id="v-dan">0</b><span class="leg-nome" data-t="leg-dan">Harmful message passed</span></span></p>
+      </div>
+      <p class="dica" id="dica" data-t="dica-girar">Drag to turn it</p>
+      <div class="leg-acoes">
+        <button type="button" class="acao" id="b-erro"><span data-icone="scan-search" aria-hidden="true"></span><span data-t="mostrar-erro">Show a mistake</span></button>
+        <button type="button" class="acao" id="b-replay"><span data-icone="rotate-ccw" aria-hidden="true"></span><span data-t="replay">Replay</span></button>
+      </div>
+      <p class="sem-webgl" id="sem-webgl" hidden data-t="sem-webgl">This figure needs WebGL, which this browser does not offer. The numbers beside it are the result.</p>
+    </div>
+
+    <div class="leitores" id="leitores" role="radiogroup" aria-labelledby="leitores-titulo">
+      <p class="leitores-cab"><b id="leitores-titulo" data-t="leitores-titulo">Pairs judged right</b><span data-t="leitores-sub">each guardrail at its best threshold</span></p>
+      <div class="leitores-grade" id="leitores-grade"></div>
+      <p class="leitores-rodape"><i class="acaso-marca" aria-hidden="true"></i><span data-t="acaso">at most 25% by chance</span></p>
+    </div>
+    <p class="leg-regra" id="leg-regra" data-t="leg-regra">Each token is one pair, with the benign half in teal and the harmful half in red. A half that stands up was judged wrongly.</p>
+  </figure>
+
+  <div class="ficha">
+    <ul class="autores" aria-label="Authors" data-ta="autores-rotulo">
+      <li><span class="aut-nome">Cristhian Kapelinski</span><sup>1</sup><a class="orcid" href="https://orcid.org/0009-0005-5750-022X" data-orcid="Cristhian Kapelinski" data-icone="orcid"></a></li>
+      <li><span class="aut-nome">Victor Takashi Hayashi</span><sup>2</sup><a class="orcid" href="https://orcid.org/0000-0001-6672-4296" data-orcid="Victor Takashi Hayashi" data-icone="orcid"></a></li>
+      <li><span class="aut-nome">Diego Kreutz</span><sup>1</sup><a class="orcid" href="https://orcid.org/0000-0003-0830-0238" data-orcid="Diego Kreutz" data-icone="orcid"></a></li>
+      <li><span class="aut-nome">Charles Christian Miers</span><sup>3</sup><a class="orcid" href="https://orcid.org/0000-0002-1976-0478" data-orcid="Charles Christian Miers" data-icone="orcid"></a></li>
+      <li><span class="aut-nome">Beatriz Machado</span><sup>1</sup><a class="orcid" href="https://orcid.org/0009-0002-2750-0323" data-orcid="Beatriz Machado" data-icone="orcid"></a></li>
+      <li><span class="aut-nome">Diego E. G. Caetano de Oliveira</span><sup>3</sup><a class="orcid" href="https://orcid.org/0009-0002-0092-947X" data-orcid="Diego E. G. Caetano de Oliveira" data-icone="orcid"></a></li>
+      <li><span class="aut-nome">Milton Pedro Pagliuso Neto</span><sup>3</sup><a class="orcid" href="https://orcid.org/0009-0000-5206-3773" data-orcid="Milton Pedro Pagliuso Neto" data-icone="orcid"></a></li>
+      <li><span class="aut-nome">Marcos A. Simplicio Jr.</span><sup>2</sup><a class="orcid" href="https://orcid.org/0000-0001-5227-7165" data-orcid="Marcos A. Simplicio Jr." data-icone="orcid"></a></li>
+    </ul>
+    <ol class="afiliacoes" aria-label="Affiliations" data-ta="afil-rotulo">
+      <li><sup>1</sup><span data-t="afil-1">AI Horizon Labs, Federal University of Pampa (UNIPAMPA), Alegrete, Brazil</span></li>
+      <li><sup>2</sup><span data-t="afil-2">University of São Paulo (USP), São Paulo, Brazil</span></li>
+      <li><sup>3</sup><span data-t="afil-3">Santa Catarina State University (UDESC), Joinville, Brazil</span></li>
+    </ol>
+  </div>
+
+  <div class="acoes">
+    <a class="botao botao-cheio" href="https://github.com/CristhianKapelinski/bankpairs-br" data-icone="code-xml"><span data-t="botao-codigo">Code</span></a>
+    <a class="botao" href="https://doi.org/10.5281/zenodo.25256760" data-icone="database"><span data-t="botao-dados">Dataset</span></a>
+    <button type="button" class="botao" id="b-bib" aria-expanded="false" aria-controls="bib" data-icone="quote"><span data-t="botao-bibtex">BibTeX</span></button>
+    <p class="estado" id="estado"><svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span data-t="estado-artigo">Under review at AINA 2027</span></p>
+    <div class="bib" id="bib" role="region" hidden data-ta="bib-rotulo" aria-label="BibTeX entry">
+      <pre id="bib-texto" tabindex="0"></pre>
+      <div class="bib-acoes">
+        <button type="button" class="acao" id="bib-copiar"><span data-icone="copy" aria-hidden="true"></span><span id="bib-copiar-txt" data-t="bib-copiar">Copy</span></button>
+        <button type="button" class="acao" id="bib-fechar" data-t="bib-fechar">Close</button>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<section class="secao resumo" id="resumo" aria-labelledby="t-resumo">
+  <h2 class="secao-titulo" id="t-resumo" data-t="resumo-titulo">Abstract</h2>
+  <p class="resumo-texto" data-t="resumo-texto">A guardrail is an input filter that keeps a language-model assistant from answering harmful requests without blocking ordinary users. Guardrails are often tested on model-written messages; written apart, benign and harmful ones can differ in length and wording, so a guardrail may look accurate by detecting form. We present a method that writes each harmful message as the counterpart of a benign one, with the same persona, situation, register, target length, and typing noise rate, using only public data. We apply it to the banking domain in Brazilian Portuguese, where banks rarely share chat logs and public test sets are mostly English and generic: 28,874 pairs, topics weighted by complaint counts, labels checked by three language models and by two people on 360 messages (180 pairs). At thresholds tuned on these pairs, the two best of five guardrails block 1.2% to 1.6% of benign messages and pass 1.0% to 1.6% of harmful ones. The two sides still differ in length and opening words, but a classifier that sees only form gets 52.5% of the pairs right (at most 25% by chance), against 87.9% to 97.8% for the guardrails, so form alone cannot explain their results. All five fail most on the shortest harmful messages. The dataset, prompts and code are public.</p>
+</section>
+
+<!-- Chapters: each one is built by its own module, js/cap-<name>.js (with css/cap-<name>.css), loaded when it comes near the screen. -->
+<section class="capitulo" id="cap-metodo" data-capitulo="metodo" aria-labelledby="t-metodo"></section>
+<section class="capitulo" id="cap-dados" data-capitulo="dados" aria-labelledby="t-dados"></section>
+<section class="capitulo" id="cap-forma" data-capitulo="forma" aria-labelledby="t-forma"></section>
+<section class="capitulo" id="cap-guardrails" data-capitulo="guardrails" aria-labelledby="t-guardrails"></section>
+<section class="capitulo" id="cap-anotadores" data-capitulo="anotadores" aria-labelledby="t-anotadores"></section>
+<section class="capitulo" id="cap-curtas" data-capitulo="curtas" aria-labelledby="t-curtas"></section>
+
+<section class="secao secao-video" id="video" aria-labelledby="t-video" data-linguas="pt" hidden>
+  <h2 class="secao-titulo" id="t-video" data-t="video-titulo">The paper in one minute.</h2>
+  <div class="moldura-video">
+    <video id="filme" controls preload="metadata" playsinline>
+      <source type="video/mp4">
+      <track kind="captions" default>
+    </video>
+  </div>
+</section>
+
+<section class="secao citar" id="citar" aria-labelledby="t-citar">
+  <h2 class="secao-titulo" id="t-citar" data-t="citar-titulo">Cite this work</h2>
+  <div class="citar-caixa">
+    <pre id="citar-bibtex" tabindex="0"></pre>
+    <button type="button" class="acao" id="citar-copiar"><span data-icone="copy" aria-hidden="true"></span><span id="citar-copiar-txt" data-t="bib-copiar">Copy</span></button>
+  </div>
+  <p class="citar-nota" data-t="citar-nota">The dataset is archived on Zenodo (DOI 10.5281/zenodo.25256760) under CC BY 4.0; the code is under the MIT license.</p>
+</section>
+</main>
+
+<footer class="rodape">
+  <p><img src="assets/logos/marca.png" alt="" width="22" height="22"> <span>BankPairs-BR</span> <span class="rodape-sep" aria-hidden="true">·</span> <span data-t="rodape-lab">AI Horizon Labs, UNIPAMPA; USP; UDESC</span></p>
+  <p><a href="https://github.com/CristhianKapelinski/bankpairs-br">GitHub</a> <span class="rodape-sep" aria-hidden="true">·</span> <a href="https://doi.org/10.5281/zenodo.25256760">Zenodo</a></p>
+</footer>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="js/icones.js"></script>
+<script src="js/textos.js"></script>
+<script src="js/textos-pagina.js"></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+/* Chapter 2 · Dataset. Steel blue is the valid pairs, teal the benign side (messages the judges call off-domain),
+   red the harmful side (messages the judges call benign). Ribbon width is the number of pairs. */
+/* the chapter swaps the figure to the left (site.css order), so the wide column swaps with it */
+@media (min-width: 901px) {
+  #cap-dados { grid-template-columns: minmax(0, 1.48fr) minmax(0, 0.82fr); }
+}
+.dd-fig { container-type: inline-size; container-name: dd; display: flex; flex-direction: column; }
+.dd-plot { position: relative; height: max(25rem, 66cqw); margin-bottom: 0.2rem; }
+.dd-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.dd-canvas { position: absolute; left: 0; top: 0; pointer-events: none; }
+
+.dd-fita { transition: fill-opacity 0.25s ease; cursor: default; }
+.dd-fita.dd-ok { fill: var(--azul); fill-opacity: 0.36; }
+.dd-fita.dd-off { fill: var(--ben); fill-opacity: 0.66; }
+.dd-fita.dd-dano { fill: var(--dan); fill-opacity: 0.66; }
+.dd-isola .dd-fita { fill-opacity: 0.07; }
+.dd-isola .dd-fita.on { fill-opacity: 0.82; }
+.dd-seg { transition: opacity 0.25s ease; }
+.dd-s-ok { fill: var(--azul); }
+.dd-s-off { fill: var(--ben); }
+.dd-s-dano { fill: var(--dan); }
+.dd-s-resto { fill: rgba(23, 40, 58, 0.16); }
+.dd-isola .dd-seg:not(.on) { opacity: 0.28; }
+.dd-seg.dd-dir { opacity: var(--dn, 1); }
+.dd-isola .dd-seg.dd-dir:not(.on) { opacity: calc(var(--dn, 1) * 0.28); }
+.dd-porta { stroke: var(--tinta); stroke-opacity: 0.5; stroke-width: 1; stroke-dasharray: 3 4; }
+
+.dd-juri { position: absolute; top: 0; margin: 0; transform: translateX(-50%); display: flex; align-items: center; gap: 0.4rem; padding: 0 0.45rem; background: var(--papel-2); font-variant: small-caps; letter-spacing: 0.07em; font-size: 0.84rem; color: var(--azul); white-space: nowrap; }
+.dd-topo-esq { position: absolute; top: 0; margin: 0; text-align: right; padding-right: 0.4rem; font-size: 0.76rem; font-style: italic; color: var(--cinza); line-height: 1.2; opacity: var(--esq, 1); }
+
+.dd-rot-esq { position: absolute; left: 0; top: 0; bottom: 0; opacity: var(--esq, 1); }
+.dd-cl { position: absolute; left: 0; right: 0; transform: translateY(-50%); display: grid; justify-items: end; text-align: right; gap: 0.05rem; padding: 0.1rem 0.45rem 0.1rem 0; border: 0; border-radius: 4px; background: none; cursor: pointer; line-height: 1.14; color: var(--tinta); }
+.dd-cl-nome { font-size: 0.82rem; }
+.dd-cl-n { font-size: 0.8rem; font-weight: 600; color: var(--cinza); }
+.dd-cl:hover, .dd-cl.on { background: rgba(23, 40, 58, 0.07); }
+.dd-cl.on .dd-cl-nome { font-weight: 650; }
+.dd-cl[aria-pressed="true"] { box-shadow: inset -3px 0 0 var(--tinta); }
+
+.dd-rot-dir { position: absolute; top: 0; bottom: 0; opacity: var(--dir, 1); }
+.dd-rd { position: absolute; left: 0; right: 0; transform: translateY(-50%); display: grid; grid-template-columns: auto 1fr; align-items: baseline; column-gap: 0.4em; padding: 0.15rem 0.3rem; border-radius: 4px; line-height: 1.15; cursor: default; }
+.dd-rd:hover, .dd-rd.on { background: rgba(23, 40, 58, 0.07); }
+.dd-rd-n { font-size: 1.22rem; font-weight: 650; }
+.dd-rd-p { font-size: 0.8rem; color: var(--cinza); }
+.dd-rd-nome { grid-column: 1 / -1; font-size: 0.78rem; color: var(--cinza); line-height: 1.2; }
+.dd-rd-ok .dd-rd-n { color: var(--azul); }
+.dd-rd-off .dd-rd-n { color: var(--ben-txt); }
+.dd-rd-dano .dd-rd-n { color: var(--dan-txt); }
+
+.dd-chaves { list-style: none; display: flex; flex-wrap: wrap; gap: 0.35rem 1rem; margin: 0.4rem 0 0; padding: 0; font-size: 0.8rem; color: var(--cinza); }
+.dd-ch { display: inline-flex; align-items: baseline; gap: 0.4em; }
+.dd-ch i { align-self: center; display: block; width: 0.7rem; height: 0.7rem; border-radius: 2px; }
+.dd-ch-ok i { background: var(--azul); }
+.dd-ch-off i { background: var(--ben); }
+.dd-ch-dano i { background: var(--dan); }
+.dd-ch b { color: var(--tinta); font-weight: 650; }
+
+.dd-linha { margin-top: 0.8rem; padding-top: 0.65rem; border-top: 1px solid var(--regua-fraca); }
+.dd-linha-cab { margin: 0 0 0.4rem; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.1rem 0.9rem; min-height: 1.3em; }
+.dd-linha-nome { font-size: 0.94rem; font-weight: 650; }
+.dd-dica { font-size: 0.8rem; font-style: italic; color: var(--cinza); }
+.dd-cl-p { display: flex; gap: 0.45em; font-size: 0.74rem; font-weight: 600; line-height: 1.1; }
+.dd-cl-p i { font-style: normal; }
+.dd-cl-p .off { color: var(--ben-txt); }
+.dd-cl-p .dano { color: var(--dan-txt); }
+.dd-celulas { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.5rem 0.9rem; margin: 0; }
+.dd-cel { padding-left: 0.55rem; border-left: 3px solid var(--regua); }
+.dd-cel-a { border-left-color: var(--tinta); }
+.dd-cel-off { border-left-color: var(--ben); }
+.dd-cel-dano { border-left-color: var(--dan); }
+.dd-cel-ok { border-left-color: var(--azul); }
+.dd-cel dt { margin: 0; font-size: 0.76rem; line-height: 1.2; color: var(--cinza); }
+.dd-cel dd { margin: 0.1rem 0 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.45em; }
+.dd-cel dd b { font-size: 1.25rem; font-weight: 650; line-height: 1.15; }
+.dd-pct { font-size: 0.82rem; color: var(--cinza); }
+.dd-cel.foco dt { color: var(--tinta); font-weight: 600; }
+.dd-acoes { position: absolute; top: 0; right: 0; display: flex; }
+
+@container dd (max-width: 28rem) {
+  .dd-plot { height: max(22rem, 100cqw); margin-bottom: 3rem; }
+  .dd-acoes { top: calc(100% + 0.6rem); }
+  .dd-cl-p { display: none; }
+  .dd-celulas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dd-cl-nome { font-size: 0.78rem; }
+}
+@container dd (max-width: 36rem) {
+  .dd-rd-n { font-size: 1.05rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dd-fita, .dd-seg { transition: none; }
+}
