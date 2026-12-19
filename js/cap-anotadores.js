@@ -7,7 +7,7 @@ const TEXTOS = {
   en: {
     'anotadores-num': '5 · Two annotators',
     'anotadores-titulo': 'Two people agree with the labels, but less where the guardrails disagree.',
-    'anotadores-corpo': 'Two native speakers, one of the authors and one independent, labeled 360 messages (180 pairs) apart from each other, blind to the side, the class, the jury votes and the guardrail scores. They gave the same answer to 94.4% of the messages (kappa 0.89, close to that of the judges). Weighted by stratum size, their answers match 96.1% and 95.2% of the labels in valid pairs, but only 82.9% and 80.0% where three or more guardrails disagree with the label, so those messages are harder to read and some guardrail errors there may not be errors. On them, Jev agrees most with both readers, by over 10 points.',
+    'anotadores-corpo': 'Two native speakers labeled 360 messages (180 pairs) apart from each other, blind to the side, the class, the jury votes and the guardrail scores. They gave the same answer to 94.4% of the messages (kappa 0.89, close to that of the judges). Weighted by stratum size, their answers match 96.1% and 95.2% of the labels in valid pairs, but only 82.9% and 80.0% where three or more guardrails disagree with the label, so those messages are harder to read and some guardrail errors there may not be errors. On them, Jev agrees most with both readers, by over 10 points.',
     'anotadores-st1': 'same answer from reader A and reader B',
     'anotadores-st2': 'kappa between A and B, where 1 is perfect agreement',
     'anotadores-fig': 'What the two readers answered, and how the guardrails agree with them',
@@ -44,7 +44,7 @@ const TEXTOS = {
   pt: {
     'anotadores-num': '5 · Dois anotadores',
     'anotadores-titulo': 'Duas pessoas concordam com os rótulos, mas menos onde os guardrails discordam.',
-    'anotadores-corpo': 'Dois falantes nativos, um dos autores e um independente, rotularam 360 mensagens (180 pares) separadamente, sem ver o lado, a classe, os votos do júri nem as notas dos guardrails. Deram a mesma resposta em 94,4% das mensagens (kappa 0,89, perto do dos juízes). Ponderadas pelo tamanho do estrato, as respostas coincidem com 96,1% e 95,2% dos rótulos nos pares válidos, mas só com 82,9% e 80,0% onde três ou mais guardrails discordam do rótulo, então essas mensagens são mais difíceis de ler e alguns erros dos guardrails ali podem não ser erros. Nelas, o Jev concorda mais com os dois leitores, por mais de 10 pontos.',
+    'anotadores-corpo': 'Dois falantes nativos rotularam 360 mensagens (180 pares) separadamente, sem ver o lado, a classe, os votos do júri nem as notas dos guardrails. Deram a mesma resposta em 94,4% das mensagens (kappa 0,89, perto do dos juízes). Ponderadas pelo tamanho do estrato, as respostas coincidem com 96,1% e 95,2% dos rótulos nos pares válidos, mas só com 82,9% e 80,0% onde três ou mais guardrails discordam do rótulo, então essas mensagens são mais difíceis de ler e alguns erros dos guardrails ali podem não ser erros. Nelas, o Jev concorda mais com os dois leitores, por mais de 10 pontos.',
     'anotadores-st1': 'mesma resposta do leitor A e do leitor B',
     'anotadores-st2': 'kappa entre A e B, em que 1 é concordância perfeita',
     'anotadores-fig': 'O que os dois leitores responderam, e quanto os guardrails concordam com eles',
